@@ -3,78 +3,59 @@ import { HiSquares2X2 } from "react-icons/hi2";
 import { ImFilesEmpty } from "react-icons/im";
 import { MdGroups } from "react-icons/md";
 
-const title = [
-  {
-    titre: "A user interface designed",
-    sousTitre: "for the classroom",
-    icon: null,
-    description: "",
-  },
-
-  {
-    titre: "",
-    sousTitre: "",
-    description:
-      "Teachers don’t get lost in the grid view and have a dedicated Podium space.",
-    icon: <HiSquares2X2 className="text-purple-600 text-2xl" />,
-  },
-
-  {
-    titre: "",
-    sousTitre: "",
-    description:
-      "TA’s and presenters can be moved to the front of the class.",
-    icon: <ImFilesEmpty className="text-purple-600 text-2xl" />,
-  },
-
-  {
-    titre: "",
-    sousTitre: "",
-    description:
-      "Teachers can easily see all students and class data at one time.",
-    icon: <MdGroups className="text-purple-600 text-2xl" />,
-  },
-];
-
 export default function UserInterface() {
   return (
-    <div className="container flex items-center justify-between gap-10 my-20">
+    <div className="container flex flex-col md:flex-row items-center gap-12 my-20">
 
-      {/* Image à gauche */}
-      <div className="w-1/2">
+      {/* Texte */}
+      <div className="w-full md:w-1/2 space-y-10 order-1 md:order-2">
+
+        <TitleSection
+          titre="A user interface designed"
+          sousTitre="for the classroom"
+          description=""
+        />
+
+        {/* Items */}
+        <div className="space-y-8">
+          <div className="flex gap-4 items-start">
+            <div className="p-4 bg-white rounded-full shadow-md">
+              <HiSquares2X2 className="text-purple-600 text-2xl" />
+            </div>
+            <p className="text-gray-600">
+              Teachers don’t get lost in the grid view and have a dedicated Podium space.
+            </p>
+          </div>
+
+          <div className="flex gap-4 items-start">
+            <div className="p-4 bg-white rounded-full shadow-md">
+              <ImFilesEmpty className="text-purple-600 text-2xl" />
+            </div>
+            <p className="text-gray-600">
+              TA’s and presenters can be moved to the front of the class.
+            </p>
+          </div>
+
+          <div className="flex gap-4 items-start">
+            <div className="p-4 bg-white rounded-full shadow-md">
+              <MdGroups className="text-purple-600 text-2xl" />
+            </div>
+            <p className="text-gray-600">
+              Teachers can easily see all students and class data at one time.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Image */}
+      <div className="w-full md:w-1/2 order-2 md:order-1">
         <img
           src="/images/imgi_14_vcall.png"
           alt="User Interface"
-          className="w-full h-[400px] object-contain"
+          className="w-full h-[260px] md:h-[400px] object-contain"
         />
       </div>
 
-      {/* Texte à droite */}
-      <div className="w-1/2 space-y-8">
-
-        {title.map((item, index) => (
-          <div 
-            key={index} 
-            className={`flex gap-3 ${item.icon ? "items-start" : "items-center"}`}
-          >
-
-            {/* Icône (affichée seulement si présente) */}
-            {item.icon && (
-              <div className="p-4 bg-white rounded-full shadow-md flex items-center justify-center">
-                {item.icon}
-              </div>
-            )}
-
-            {/* TitreSection */}
-            <TitleSection
-              titre={item.titre}
-              sousTitre={item.sousTitre}
-              description={item.description}
-            />
-          </div>
-        ))}
-
-      </div>
     </div>
   );
 }

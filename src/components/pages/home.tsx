@@ -1,6 +1,7 @@
-import HeroSection from "../../views/heroSection";
+
+import HeroSection from "../../views/hero-section";
 import Partenaires from "../../views/partenaires";
-import PremierSection from "../../views/premierSection";
+import PremierSection from "../../views/premier-section";
 import What from "../../views/what";
 import Everything from "../../views/everything";
 import UserInterface from "../../views/userInterface";
@@ -33,3 +34,5 @@ export default function HomePage() {
     </>
   );
 }
+
+

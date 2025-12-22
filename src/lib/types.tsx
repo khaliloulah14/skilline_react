@@ -39,3 +39,8 @@ export interface Service {
   description?:string
   link?: string;
  }
+ export interface PostType{
+  id:number; 
+  body:string;
+  email:string;
+ }
